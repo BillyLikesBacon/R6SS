@@ -162,7 +162,8 @@
         <!-- DOMAIN MIGRATION POPUP        -->
         <!-- ============================= -->
 
-        <div id="domain-modal" class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="domain-modal-title">
+        <div id="domain-modal" class="feedback-modal" role="dialog" aria-modal="true"
+            aria-labelledby="domain-modal-title">
 
             <div class="feedback-box domain-box">
 
@@ -691,10 +692,10 @@
                 <div class="progress-heading">Player Scrape Progress</div>
                 <div class="progress-player-list">
                     ${playerProgress.map(player => {
-                        const total = Number(player.total) || 1;
-                        const current = Math.min(Number(player.current) || 0, total);
-                        const percentage = Math.round((current / total) * 100);
-                        return `
+                const total = Number(player.total) || 1;
+                const current = Math.min(Number(player.current) || 0, total);
+                const percentage = Math.round((current / total) * 100);
+                return `
                             <div class="progress-player">
                                 <div class="progress-player-top">
                                     <strong>${escapeHtml(player.name)}</strong>
@@ -705,7 +706,7 @@
                                 </div>
                             </div>
                         `;
-                    }).join("")}
+            }).join("")}
                 </div>
             `;
         }
@@ -888,8 +889,8 @@
                 const summaryTop = 330;
                 const summaryWidth = (canvasWidth - pagePadding * 2 - 32) / 3;
                 [["MAIN PLAYER MATCHES", data.total_groups || 0],
-                    ["SQUAD MEMBERS", data.player_frequencies ? data.player_frequencies.length : 0],
-                    ["PAIRS COMPARED", data.pair_frequencies ? data.pair_frequencies.length : 0]]
+                ["SQUAD MEMBERS", data.player_frequencies ? data.player_frequencies.length : 0],
+                ["PAIRS COMPARED", data.pair_frequencies ? data.pair_frequencies.length : 0]]
                     .forEach((summary, index) => {
                         const summaryLeft = pagePadding + index * (summaryWidth + 16);
                         drawExportPanel(canvasContext, summaryLeft, summaryTop, summaryWidth, 104, "#0b0b0b");
@@ -1060,20 +1061,20 @@
                     </div>
                     <div class="frequency-list">
                         ${connections.map(pair => {
-                            const otherPlayer = pair.players.find(name => name !== player);
-                            const percentage = Number(pair.percentage || 0).toFixed(1);
+                    const otherPlayer = pair.players.find(name => name !== player);
+                    const percentage = Number(pair.percentage || 0).toFixed(1);
 
-                            let winBadge = "";
-                            if (pair.win_percentage != null) {
-                                const wp = Number(pair.win_percentage).toFixed(1);
-                                const decided = (pair.wins || 0) + (pair.losses || 0);
-                                const winClass = pair.win_percentage >= 50 ? "win-rate-positive" : "win-rate-negative";
-                                winBadge = `<span class="win-rate ${winClass}" title="${pair.wins}W / ${pair.losses}L in ${decided} shared match${decided === 1 ? "" : "es"}">${wp}% WR</span>`;
-                            } else {
-                                winBadge = `<span class="win-rate win-rate-na" title="No shared matches">N/A</span>`;
-                            }
+                    let winBadge = "";
+                    if (pair.win_percentage != null) {
+                        const wp = Number(pair.win_percentage).toFixed(1);
+                        const decided = (pair.wins || 0) + (pair.losses || 0);
+                        const winClass = pair.win_percentage >= 50 ? "win-rate-positive" : "win-rate-negative";
+                        winBadge = `<span class="win-rate ${winClass}" title="${pair.wins}W / ${pair.losses}L in ${decided} shared match${decided === 1 ? "" : "es"}">${wp}% WR</span>`;
+                    } else {
+                        winBadge = `<span class="win-rate win-rate-na" title="No shared matches">N/A</span>`;
+                    }
 
-                            return `
+                    return `
                                 <div class="frequency-row${pair.count === 0 ? " empty" : ""}">
                                     <span class="frequency-player">${escapeHtml(otherPlayer)}</span>
                                     <span class="frequency-match-count">${pair.count} / ${pair.total} matches</span>
@@ -1081,7 +1082,7 @@
                                     ${winBadge}
                                 </div>
                             `;
-                        }).join("")}
+                }).join("")}
                     </div>
                 `;
 
@@ -1462,7 +1463,7 @@
         // =====================================
 
         (function () {
-            if (window.location.hostname.toLowerCase() !== "r6ss.onrender.com") {
+            if (window.location.hostname.toLowerCase() !== "https://r6-solo-queue-checker-ea78.onrender.com") {
                 return;
             }
 
