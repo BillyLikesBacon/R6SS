@@ -1069,6 +1069,22 @@ input[type="range"]:focus-visible {
   cursor: not-allowed;
 }
 
+.domain-box > p {
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.domain-url {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.domain-countdown {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
 #feedback-error,
 .feedback-error {
   min-height: 20px;

@@ -159,6 +159,42 @@
 
 
         <!-- ============================= -->
+        <!-- DOMAIN MIGRATION POPUP        -->
+        <!-- ============================= -->
+
+        <div id="domain-modal" class="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="domain-modal-title">
+
+            <div class="feedback-box domain-box">
+
+                <h2 id="domain-modal-title">R6SS Has Moved</h2>
+
+                <p>
+                    You are accessing R6SS on the old URL (<span class="domain-url">r6ss.onrender.com</span>).
+                    The site has moved to <span class="domain-url">r6ss.visentin.rocks</span>.
+                </p>
+
+                <p class="domain-countdown">
+                    Redirecting in <span id="domain-countdown">5</span>s...
+                </p>
+
+                <div class="feedback-actions">
+
+                    <button id="domain-stay" type="button" class="feedback-cancel">
+                        Stay
+                    </button>
+
+                    <button id="domain-go" type="button" class="feedback-submit">
+                        Go to New URL
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================= -->
         <!-- DISCLAIMER                     -->
         <!-- ============================= -->
 
@@ -1419,6 +1455,50 @@
         themeToggle.addEventListener("click", () => {
             setTheme(getTheme() === "dark" ? "light" : "dark");
         });
+
+
+        // =====================================
+        // DOMAIN MIGRATION POPUP
+        // =====================================
+
+        (function () {
+            if (window.location.hostname.toLowerCase() !== "r6ss.onrender.com") {
+                return;
+            }
+
+            const domainModal = document.getElementById("domain-modal");
+            const countdownEl = document.getElementById("domain-countdown");
+            const stayBtn = document.getElementById("domain-stay");
+            const goBtn = document.getElementById("domain-go");
+            const targetUrl =
+                "https://r6ss.visentin.rocks" +
+                window.location.pathname +
+                window.location.search +
+                window.location.hash;
+
+            let secondsLeft = 5;
+            domainModal.classList.add("open");
+
+            const timer = setInterval(() => {
+                secondsLeft -= 1;
+                if (secondsLeft <= 0) {
+                    clearInterval(timer);
+                    window.location.replace(targetUrl);
+                    return;
+                }
+                countdownEl.textContent = String(secondsLeft);
+            }, 1000);
+
+            goBtn.addEventListener("click", () => {
+                clearInterval(timer);
+                window.location.replace(targetUrl);
+            });
+
+            stayBtn.addEventListener("click", () => {
+                clearInterval(timer);
+                domainModal.classList.remove("open");
+            });
+        })();
 
 
         // =====================================
